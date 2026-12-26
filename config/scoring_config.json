@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "region": {
+    "name": "대구광역시 수성구",
+    "lawd_cd": "27260"
+  },
+  "hard_filters": {
+    "min_exclusive_area_m2": 59.0,
+    "max_exclusive_area_m2": 135.0,
+    "exclude_keywords": [
+      "지분매각",
+      "지분",
+      "대지권미등기",
+      "토지별도등기",
+      "유치권",
+      "법정지상권",
+      "선순위전세권",
+      "가처분"
+    ],
+    "warning_keywords": [
+      "선순위임차인",
+      "선순위 임차인",
+      "대항력",
+      "미납관리비",
+      "위반건축물",
+      "재매각"
+    ]
+  },
+  "weights": {
+    "price_attractiveness": 35,
+    "commute_convenience": 25,
+    "location_environment": 15,
+    "complex_quality": 25
+  },
+  "price_scoring": {
+    "discount_rate_tiers": [
+      { "min_pct": 25.0, "score": 35 },
+      { "min_pct": 20.0, "score": 28 },
+      { "min_pct": 15.0, "score": 20 },
+      { "min_pct": 10.0, "score": 12 },
+      { "min_pct": 0.0,  "score": 5 }
+    ],
+    "fallback_appraisal_max_score": 20,
+    "fallback_appraisal_tiers": [
+      { "max_ratio_pct": 60.0, "score": 20 },
+      { "max_ratio_pct": 70.0, "score": 15 },
+      { "max_ratio_pct": 80.0, "score": 10 },
+      { "max_ratio_pct": 100.0, "score": 5 }
+    ]
+  },
+  "commute_scoring": {
+    "target_destinations": ["경산 진량", "대구혁신도시"],
+    "default_score": 12,
+    "tiers": {
+      "tier_1": {
+        "score": 25,
+        "description": "시지·고산·수성IC 권역 (달구벌대로·경산 방면 직결, 혁신도시 최단 동선)",
+        "dongs": [
+          "시지동", "신매동", "매호동", "사월동", "욱수동",
+          "노변동", "성동", "대흥동", "연호동", "이천동",
+          "가천동", "고모동", "삼덕동"
+        ]
+      },
+      "tier_2": {
+        "score": 18,
+        "description": "범어·만촌·황금 권역 (달구벌대로·화랑로 접근 양호)",
+        "dongs": [
+          "만촌동", "범어동", "황금동",
+          "수성동1가", "수성동2가", "수성동3가", "수성동4가"
+        ]
+      },
+      "tier_3": {
+        "score": 12,
+        "description": "지산·범물·수성못·파동 권역 (동부권 진출 시 도심 통과 또는 우회 필요)",
+        "dongs": [
+          "지산동", "범물동", "두산동", "중동", "상동", "파동"
+        ]
+      }
+    }
+  },
+  "location_scoring": {
+    "max_score": 15,
+    "default_dong_score": 5,
+    "dong_tiers": {
+      "tier_1": {
+        "score": 9,
+        "description": "수성구 핵심 학군·중심 주거지",
+        "dongs": [
+          "범어동", "만촌동", "황금동",
+          "수성동1가", "수성동2가", "수성동3가", "수성동4가"
+        ]
+      },
+      "tier_2": {
+        "score": 7,
+        "description": "시지·지산·범물 등 완성형 대단지 주거지",
+        "dongs": [
+          "시지동", "신매동", "매호동", "사월동", "노변동",
+          "욱수동", "두산동", "지산동", "범물동"
+        ]
+      },
+      "tier_3": {
+        "score": 5,
+        "description": "기타 주거지 및 개발 예정·외곽 권역",
+        "dongs": [
+          "중동", "상동", "파동", "연호동", "이천동",
+          "대흥동", "삼덕동", "성동", "고모동", "가천동"
+        ]
+      }
+    },
+    "bonuses": {
+      "near_subway_10min": 3,
+      "elementary_school_adjacent": 3
+    }
+  },
+  "complex_quality_scoring": {
+    "households": {
+      "default_unknown_score": 5,
+      "tiers": [
+        { "min_count": 1000, "score": 15 },
+        { "min_count": 500,  "score": 12 },
+        { "min_count": 300,  "score": 8 },
+        { "min_count": 0,    "score": 3 }
+      ]
+    },
+    "building_age_years": {
+      "default_unknown_score": 4,
+      "tiers": [
+        { "max_age": 10, "score": 10 },
+        { "max_age": 15, "score": 8 },
+        { "max_age": 20, "score": 6 },
+        { "max_age": 25, "score": 4 },
+        { "max_age": 999, "score": 2 }
+      ]
+    }
+  },
+  "grade_thresholds": {
+    "S": 80,
+    "A": 70,
+    "B": 55,
+    "C": 0
+  }
+}

@@ -1,0 +1,1233 @@
+{
+  "generated_at": "2026-12-26T22:49:26+09:00",
+  "summary": {
+    "total_count": 16,
+    "evaluated_count": 13,
+    "excluded_count": 3,
+    "sa_grade_count": 3,
+    "grade_distribution": {
+      "S": 2,
+      "A": 1,
+      "B": 1,
+      "C": 9
+    },
+    "avg_discount_rate": 20.01,
+    "dong_distribution": {
+      "노변동": 1,
+      "두산동": 1,
+      "만촌동": 1,
+      "범물동": 2,
+      "상동": 1,
+      "수성동4가": 2,
+      "시지동": 1,
+      "지산동": 4,
+      "파동": 2,
+      "황금동": 1
+    },
+    "unregistered_complexes": []
+  },
+  "top5_candidates": [
+    {
+      "case_no": "2025타경10080",
+      "dong": "황금동",
+      "complex_name": "캐슬골드파크",
+      "exclusive_area_m2": 84.97,
+      "floor": 0,
+      "appraisal_price": 491000000,
+      "min_bid_price": 343700000,
+      "min_bid_ratio_pct": 70,
+      "fail_count": 1,
+      "sale_date": "2027-01-08",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "캐슬골드파크",
+      "matched_complex_name": "캐슬골드파크1단지",
+      "alias_applied": false,
+      "match_similarity": 80.0,
+      "price_basis": "3m_median",
+      "matched_trade_count": 18,
+      "reference_price": 562500000,
+      "discount_rate": 38.9,
+      "recent_trades": [
+        {
+          "deal_date": "2026-12-12",
+          "floor": 7,
+          "deal_price": 540000000,
+          "exclusive_area_m2": 84.97
+        },
+        {
+          "deal_date": "2026-12-05",
+          "floor": 15,
+          "deal_price": 560000000,
+          "exclusive_area_m2": 84.97
+        },
+        {
+          "deal_date": "2026-12-05",
+          "floor": 13,
+          "deal_price": 570000000,
+          "exclusive_area_m2": 84.97
+        }
+      ],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "market_discount",
+      "complex_meta": {
+        "dong": "황금동",
+        "households": 1059,
+        "built_year": 2006,
+        "is_station_area": true,
+        "subway_station": "황금역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 35,
+        "commute_convenience": 18,
+        "location_environment": 15,
+        "complex_quality": 21,
+        "complex_quality_detail": {
+          "households": 15,
+          "building_age": 6
+        }
+      },
+      "total_score": 89,
+      "grade": "S"
+    },
+    {
+      "case_no": "2026타경101503",
+      "dong": "노변동",
+      "complex_name": "노변대백아파트",
+      "exclusive_area_m2": 59.97,
+      "floor": 0,
+      "appraisal_price": 170000000,
+      "min_bid_price": 119000000,
+      "min_bid_ratio_pct": 70,
+      "fail_count": 1,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "노변대백",
+      "matched_complex_name": "노변대백",
+      "alias_applied": true,
+      "match_similarity": 100.0,
+      "price_basis": "6m_median",
+      "matched_trade_count": 2,
+      "reference_price": 170000000,
+      "discount_rate": 30.0,
+      "recent_trades": [
+        {
+          "deal_date": "2026-09-08",
+          "floor": 8,
+          "deal_price": 170000000,
+          "exclusive_area_m2": 59.97
+        },
+        {
+          "deal_date": "2026-08-24",
+          "floor": 13,
+          "deal_price": 170000000,
+          "exclusive_area_m2": 59.97
+        }
+      ],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "market_discount",
+      "complex_meta": {
+        "dong": "노변동",
+        "households": 432,
+        "built_year": 1999,
+        "is_station_area": false,
+        "subway_station": "고산역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 35,
+        "commute_convenience": 25,
+        "location_environment": 10,
+        "complex_quality": 10,
+        "complex_quality_detail": {
+          "households": 8,
+          "building_age": 2
+        }
+      },
+      "total_score": 80,
+      "grade": "S"
+    },
+    {
+      "case_no": "2026타경101192",
+      "dong": "만촌동",
+      "complex_name": "만촌보성아파트",
+      "exclusive_area_m2": 117.48,
+      "floor": 0,
+      "appraisal_price": 311000000,
+      "min_bid_price": 152390000,
+      "min_bid_ratio_pct": 49,
+      "fail_count": 2,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "만촌보성타운",
+      "matched_complex_name": "만촌보성타운",
+      "alias_applied": true,
+      "match_similarity": 100.0,
+      "price_basis": "6m_median",
+      "matched_trade_count": 1,
+      "reference_price": 323000000,
+      "discount_rate": 52.82,
+      "recent_trades": [
+        {
+          "deal_date": "2026-11-04",
+          "floor": 13,
+          "deal_price": 323000000,
+          "exclusive_area_m2": 117.485
+        }
+      ],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "market_discount",
+      "complex_meta": {
+        "dong": "만촌동",
+        "households": 661,
+        "built_year": 2002,
+        "is_station_area": false,
+        "subway_station": "만촌역",
+        "is_chopooma": false,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 35,
+        "commute_convenience": 18,
+        "location_environment": 9,
+        "complex_quality": 16,
+        "complex_quality_detail": {
+          "households": 12,
+          "building_age": 4
+        }
+      },
+      "total_score": 78,
+      "grade": "A"
+    },
+    {
+      "case_no": "2026타경101349",
+      "dong": "파동",
+      "complex_name": "수성못코오롱하늘채",
+      "exclusive_area_m2": 84.95,
+      "floor": 0,
+      "appraisal_price": 402000000,
+      "min_bid_price": 281400000,
+      "min_bid_ratio_pct": 70,
+      "fail_count": 1,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "수성못코오롱하늘채",
+      "matched_complex_name": "수성못코오롱하늘채",
+      "alias_applied": false,
+      "match_similarity": 100.0,
+      "price_basis": "3m_median",
+      "matched_trade_count": 5,
+      "reference_price": 370000000,
+      "discount_rate": 23.95,
+      "recent_trades": [
+        {
+          "deal_date": "2026-12-15",
+          "floor": 12,
+          "deal_price": 375000000,
+          "exclusive_area_m2": 84.9365
+        },
+        {
+          "deal_date": "2026-11-15",
+          "floor": 4,
+          "deal_price": 345000000,
+          "exclusive_area_m2": 84.952
+        },
+        {
+          "deal_date": "2026-10-12",
+          "floor": 5,
+          "deal_price": 382000000,
+          "exclusive_area_m2": 84.8355
+        }
+      ],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "market_discount",
+      "complex_meta": {
+        "dong": "파동",
+        "households": 832,
+        "built_year": 2013,
+        "is_station_area": false,
+        "subway_station": "수성못역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 28,
+        "commute_convenience": 12,
+        "location_environment": 8,
+        "complex_quality": 20,
+        "complex_quality_detail": {
+          "households": 12,
+          "building_age": 8
+        }
+      },
+      "total_score": 68,
+      "grade": "B"
+    },
+    {
+      "case_no": "2026타경100875",
+      "dong": "범물동",
+      "complex_name": "범물서한화성아파트",
+      "exclusive_area_m2": 84.58,
+      "floor": 0,
+      "appraisal_price": 263000000,
+      "min_bid_price": 184100000,
+      "min_bid_ratio_pct": 70,
+      "fail_count": 1,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "범물서한화성아파트",
+      "matched_complex_name": "범물서한화성아파트",
+      "alias_applied": false,
+      "match_similarity": 0.0,
+      "price_basis": "N/A",
+      "matched_trade_count": 0,
+      "reference_price": "N/A",
+      "discount_rate": "N/A",
+      "recent_trades": [],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "appraisal_fallback",
+      "complex_meta": {
+        "dong": "범물동",
+        "households": 612,
+        "built_year": 1992,
+        "is_station_area": true,
+        "subway_station": "범물역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 15,
+        "commute_convenience": 12,
+        "location_environment": 13,
+        "complex_quality": 14,
+        "complex_quality_detail": {
+          "households": 12,
+          "building_age": 2
+        }
+      },
+      "total_score": 54,
+      "grade": "C"
+    }
+  ],
+  "all_items": [
+    {
+      "case_no": "2025타경10080",
+      "dong": "황금동",
+      "complex_name": "캐슬골드파크",
+      "exclusive_area_m2": 84.97,
+      "floor": 0,
+      "appraisal_price": 491000000,
+      "min_bid_price": 343700000,
+      "min_bid_ratio_pct": 70,
+      "fail_count": 1,
+      "sale_date": "2027-01-08",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "캐슬골드파크",
+      "matched_complex_name": "캐슬골드파크1단지",
+      "alias_applied": false,
+      "match_similarity": 80.0,
+      "price_basis": "3m_median",
+      "matched_trade_count": 18,
+      "reference_price": 562500000,
+      "discount_rate": 38.9,
+      "recent_trades": [
+        {
+          "deal_date": "2026-12-12",
+          "floor": 7,
+          "deal_price": 540000000,
+          "exclusive_area_m2": 84.97
+        },
+        {
+          "deal_date": "2026-12-05",
+          "floor": 15,
+          "deal_price": 560000000,
+          "exclusive_area_m2": 84.97
+        },
+        {
+          "deal_date": "2026-12-05",
+          "floor": 13,
+          "deal_price": 570000000,
+          "exclusive_area_m2": 84.97
+        }
+      ],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "market_discount",
+      "complex_meta": {
+        "dong": "황금동",
+        "households": 1059,
+        "built_year": 2006,
+        "is_station_area": true,
+        "subway_station": "황금역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 35,
+        "commute_convenience": 18,
+        "location_environment": 15,
+        "complex_quality": 21,
+        "complex_quality_detail": {
+          "households": 15,
+          "building_age": 6
+        }
+      },
+      "total_score": 89,
+      "grade": "S"
+    },
+    {
+      "case_no": "2026타경101503",
+      "dong": "노변동",
+      "complex_name": "노변대백아파트",
+      "exclusive_area_m2": 59.97,
+      "floor": 0,
+      "appraisal_price": 170000000,
+      "min_bid_price": 119000000,
+      "min_bid_ratio_pct": 70,
+      "fail_count": 1,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "노변대백",
+      "matched_complex_name": "노변대백",
+      "alias_applied": true,
+      "match_similarity": 100.0,
+      "price_basis": "6m_median",
+      "matched_trade_count": 2,
+      "reference_price": 170000000,
+      "discount_rate": 30.0,
+      "recent_trades": [
+        {
+          "deal_date": "2026-09-08",
+          "floor": 8,
+          "deal_price": 170000000,
+          "exclusive_area_m2": 59.97
+        },
+        {
+          "deal_date": "2026-08-24",
+          "floor": 13,
+          "deal_price": 170000000,
+          "exclusive_area_m2": 59.97
+        }
+      ],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "market_discount",
+      "complex_meta": {
+        "dong": "노변동",
+        "households": 432,
+        "built_year": 1999,
+        "is_station_area": false,
+        "subway_station": "고산역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 35,
+        "commute_convenience": 25,
+        "location_environment": 10,
+        "complex_quality": 10,
+        "complex_quality_detail": {
+          "households": 8,
+          "building_age": 2
+        }
+      },
+      "total_score": 80,
+      "grade": "S"
+    },
+    {
+      "case_no": "2026타경101192",
+      "dong": "만촌동",
+      "complex_name": "만촌보성아파트",
+      "exclusive_area_m2": 117.48,
+      "floor": 0,
+      "appraisal_price": 311000000,
+      "min_bid_price": 152390000,
+      "min_bid_ratio_pct": 49,
+      "fail_count": 2,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "만촌보성타운",
+      "matched_complex_name": "만촌보성타운",
+      "alias_applied": true,
+      "match_similarity": 100.0,
+      "price_basis": "6m_median",
+      "matched_trade_count": 1,
+      "reference_price": 323000000,
+      "discount_rate": 52.82,
+      "recent_trades": [
+        {
+          "deal_date": "2026-11-04",
+          "floor": 13,
+          "deal_price": 323000000,
+          "exclusive_area_m2": 117.485
+        }
+      ],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "market_discount",
+      "complex_meta": {
+        "dong": "만촌동",
+        "households": 661,
+        "built_year": 2002,
+        "is_station_area": false,
+        "subway_station": "만촌역",
+        "is_chopooma": false,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 35,
+        "commute_convenience": 18,
+        "location_environment": 9,
+        "complex_quality": 16,
+        "complex_quality_detail": {
+          "households": 12,
+          "building_age": 4
+        }
+      },
+      "total_score": 78,
+      "grade": "A"
+    },
+    {
+      "case_no": "2026타경101349",
+      "dong": "파동",
+      "complex_name": "수성못코오롱하늘채",
+      "exclusive_area_m2": 84.95,
+      "floor": 0,
+      "appraisal_price": 402000000,
+      "min_bid_price": 281400000,
+      "min_bid_ratio_pct": 70,
+      "fail_count": 1,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "수성못코오롱하늘채",
+      "matched_complex_name": "수성못코오롱하늘채",
+      "alias_applied": false,
+      "match_similarity": 100.0,
+      "price_basis": "3m_median",
+      "matched_trade_count": 5,
+      "reference_price": 370000000,
+      "discount_rate": 23.95,
+      "recent_trades": [
+        {
+          "deal_date": "2026-12-15",
+          "floor": 12,
+          "deal_price": 375000000,
+          "exclusive_area_m2": 84.9365
+        },
+        {
+          "deal_date": "2026-11-15",
+          "floor": 4,
+          "deal_price": 345000000,
+          "exclusive_area_m2": 84.952
+        },
+        {
+          "deal_date": "2026-10-12",
+          "floor": 5,
+          "deal_price": 382000000,
+          "exclusive_area_m2": 84.8355
+        }
+      ],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "market_discount",
+      "complex_meta": {
+        "dong": "파동",
+        "households": 832,
+        "built_year": 2013,
+        "is_station_area": false,
+        "subway_station": "수성못역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 28,
+        "commute_convenience": 12,
+        "location_environment": 8,
+        "complex_quality": 20,
+        "complex_quality_detail": {
+          "households": 12,
+          "building_age": 8
+        }
+      },
+      "total_score": 68,
+      "grade": "B"
+    },
+    {
+      "case_no": "2026타경100875",
+      "dong": "범물동",
+      "complex_name": "범물서한화성아파트",
+      "exclusive_area_m2": 84.58,
+      "floor": 0,
+      "appraisal_price": 263000000,
+      "min_bid_price": 184100000,
+      "min_bid_ratio_pct": 70,
+      "fail_count": 1,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "범물서한화성아파트",
+      "matched_complex_name": "범물서한화성아파트",
+      "alias_applied": false,
+      "match_similarity": 0.0,
+      "price_basis": "N/A",
+      "matched_trade_count": 0,
+      "reference_price": "N/A",
+      "discount_rate": "N/A",
+      "recent_trades": [],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "appraisal_fallback",
+      "complex_meta": {
+        "dong": "범물동",
+        "households": 612,
+        "built_year": 1992,
+        "is_station_area": true,
+        "subway_station": "범물역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 15,
+        "commute_convenience": 12,
+        "location_environment": 13,
+        "complex_quality": 14,
+        "complex_quality_detail": {
+          "households": 12,
+          "building_age": 2
+        }
+      },
+      "total_score": 54,
+      "grade": "C"
+    },
+    {
+      "case_no": "2026타경1339",
+      "dong": "지산동",
+      "complex_name": "지산보성맨션",
+      "exclusive_area_m2": 113.09,
+      "floor": 0,
+      "appraisal_price": 297000000,
+      "min_bid_price": 207900000,
+      "min_bid_ratio_pct": 70,
+      "fail_count": 1,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "지산보성맨션",
+      "matched_complex_name": "지산보성맨션",
+      "alias_applied": false,
+      "match_similarity": 0.0,
+      "price_basis": "N/A",
+      "matched_trade_count": 0,
+      "reference_price": "N/A",
+      "discount_rate": "N/A",
+      "recent_trades": [],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "appraisal_fallback",
+      "complex_meta": {
+        "dong": "지산동",
+        "households": 526,
+        "built_year": 1991,
+        "is_station_area": true,
+        "subway_station": "지산역",
+        "is_chopooma": false,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 15,
+        "commute_convenience": 12,
+        "location_environment": 10,
+        "complex_quality": 14,
+        "complex_quality_detail": {
+          "households": 12,
+          "building_age": 2
+        }
+      },
+      "total_score": 51,
+      "grade": "C"
+    },
+    {
+      "case_no": "2026타경101667",
+      "dong": "지산동",
+      "complex_name": "지산보성맨션",
+      "exclusive_area_m2": 113.09,
+      "floor": 0,
+      "appraisal_price": 342000000,
+      "min_bid_price": 239400000,
+      "min_bid_ratio_pct": 70,
+      "fail_count": 1,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [
+        "승강기는 2개 층에 1번 멈추는 방식임."
+      ],
+      "notes": "승강기는 2개 층에 1번 멈추는 방식임.",
+      "property_type": "아파트",
+      "resolved_complex_name": "지산보성맨션",
+      "matched_complex_name": "지산보성맨션",
+      "alias_applied": false,
+      "match_similarity": 0.0,
+      "price_basis": "N/A",
+      "matched_trade_count": 0,
+      "reference_price": "N/A",
+      "discount_rate": "N/A",
+      "recent_trades": [],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "appraisal_fallback",
+      "complex_meta": {
+        "dong": "지산동",
+        "households": 526,
+        "built_year": 1991,
+        "is_station_area": true,
+        "subway_station": "지산역",
+        "is_chopooma": false,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 15,
+        "commute_convenience": 12,
+        "location_environment": 10,
+        "complex_quality": 14,
+        "complex_quality_detail": {
+          "households": 12,
+          "building_age": 2
+        }
+      },
+      "total_score": 51,
+      "grade": "C"
+    },
+    {
+      "case_no": "2026타경101760",
+      "dong": "시지동",
+      "complex_name": "시지대백아파트",
+      "exclusive_area_m2": 117.18,
+      "floor": 0,
+      "appraisal_price": 365000000,
+      "min_bid_price": 365000000,
+      "min_bid_ratio_pct": 100,
+      "fail_count": 0,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "시지대백아파트",
+      "matched_complex_name": "시지대백아파트",
+      "alias_applied": false,
+      "match_similarity": 0.0,
+      "price_basis": "N/A",
+      "matched_trade_count": 0,
+      "reference_price": "N/A",
+      "discount_rate": "N/A",
+      "recent_trades": [],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "appraisal_fallback",
+      "complex_meta": {
+        "dong": "시지동",
+        "households": 265,
+        "built_year": 1992,
+        "is_station_area": true,
+        "subway_station": "고산역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 5,
+        "commute_convenience": 25,
+        "location_environment": 13,
+        "complex_quality": 5,
+        "complex_quality_detail": {
+          "households": 3,
+          "building_age": 2
+        }
+      },
+      "total_score": 48,
+      "grade": "C"
+    },
+    {
+      "case_no": "2026타경101812",
+      "dong": "두산동",
+      "complex_name": "대우트럼프월드수성",
+      "exclusive_area_m2": 125.0,
+      "floor": 0,
+      "appraisal_price": 950000000,
+      "min_bid_price": 950000000,
+      "min_bid_ratio_pct": 100,
+      "fail_count": 0,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "대우트럼프월드수성",
+      "matched_complex_name": "대우트럼프월드수성",
+      "alias_applied": false,
+      "match_similarity": 100.0,
+      "price_basis": "3m_median",
+      "matched_trade_count": 2,
+      "reference_price": 847500000,
+      "discount_rate": -12.09,
+      "recent_trades": [
+        {
+          "deal_date": "2026-11-26",
+          "floor": 36,
+          "deal_price": 955000000,
+          "exclusive_area_m2": 125.0
+        },
+        {
+          "deal_date": "2026-11-16",
+          "floor": 15,
+          "deal_price": 740000000,
+          "exclusive_area_m2": 125.0
+        }
+      ],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "market_discount",
+      "complex_meta": {
+        "dong": "두산동",
+        "households": 967,
+        "built_year": 2007,
+        "is_station_area": true,
+        "subway_station": "황금역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 0,
+        "commute_convenience": 12,
+        "location_environment": 13,
+        "complex_quality": 18,
+        "complex_quality_detail": {
+          "households": 12,
+          "building_age": 6
+        }
+      },
+      "total_score": 43,
+      "grade": "C"
+    },
+    {
+      "case_no": "2026타경101918",
+      "dong": "상동",
+      "complex_name": "정화우방팔레스",
+      "exclusive_area_m2": 134.95,
+      "floor": 0,
+      "appraisal_price": 550000000,
+      "min_bid_price": 550000000,
+      "min_bid_ratio_pct": 100,
+      "fail_count": 0,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "정화우방팔레스",
+      "matched_complex_name": "정화우방팔레스",
+      "alias_applied": false,
+      "match_similarity": 0.0,
+      "price_basis": "N/A",
+      "matched_trade_count": 0,
+      "reference_price": "N/A",
+      "discount_rate": "N/A",
+      "recent_trades": [],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "appraisal_fallback",
+      "complex_meta": {
+        "dong": "상동",
+        "households": 488,
+        "built_year": 2003,
+        "is_station_area": false,
+        "subway_station": "황금역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 5,
+        "commute_convenience": 12,
+        "location_environment": 8,
+        "complex_quality": 12,
+        "complex_quality_detail": {
+          "households": 8,
+          "building_age": 4
+        }
+      },
+      "total_score": 37,
+      "grade": "C"
+    },
+    {
+      "case_no": "2026타경101932",
+      "dong": "범물동",
+      "complex_name": "범물보성타운",
+      "exclusive_area_m2": 64.63,
+      "floor": 0,
+      "appraisal_price": 170000000,
+      "min_bid_price": 170000000,
+      "min_bid_ratio_pct": 100,
+      "fail_count": 0,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "범물보성타운",
+      "matched_complex_name": "범물보성타운",
+      "alias_applied": false,
+      "match_similarity": 100.0,
+      "price_basis": "6m_median",
+      "matched_trade_count": 2,
+      "reference_price": 186000000,
+      "discount_rate": 8.6,
+      "recent_trades": [
+        {
+          "deal_date": "2026-12-21",
+          "floor": 4,
+          "deal_price": 198000000,
+          "exclusive_area_m2": 64.63
+        },
+        {
+          "deal_date": "2026-07-02",
+          "floor": 11,
+          "deal_price": 174000000,
+          "exclusive_area_m2": 64.63
+        }
+      ],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "market_discount",
+      "complex_meta": {
+        "dong": "범물동",
+        "households": 285,
+        "built_year": 1992,
+        "is_station_area": true,
+        "subway_station": "범물역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 5,
+        "commute_convenience": 12,
+        "location_environment": 13,
+        "complex_quality": 5,
+        "complex_quality_detail": {
+          "households": 3,
+          "building_age": 2
+        }
+      },
+      "total_score": 35,
+      "grade": "C"
+    },
+    {
+      "case_no": "2026타경101425",
+      "dong": "파동",
+      "complex_name": "드림팰리스아파트",
+      "exclusive_area_m2": 84.7,
+      "floor": 0,
+      "appraisal_price": 290000000,
+      "min_bid_price": 290000000,
+      "min_bid_ratio_pct": 100,
+      "fail_count": 0,
+      "sale_date": "2027-01-07",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "드림팰리스아파트",
+      "matched_complex_name": "드림팰리스아파트",
+      "alias_applied": false,
+      "match_similarity": 0.0,
+      "price_basis": "N/A",
+      "matched_trade_count": 0,
+      "reference_price": "N/A",
+      "discount_rate": "N/A",
+      "recent_trades": [],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "appraisal_fallback",
+      "complex_meta": {
+        "dong": "파동",
+        "households": 36,
+        "built_year": 2015,
+        "is_station_area": false,
+        "subway_station": null,
+        "is_chopooma": false,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 5,
+        "commute_convenience": 12,
+        "location_environment": 5,
+        "complex_quality": 11,
+        "complex_quality_detail": {
+          "households": 3,
+          "building_age": 8
+        }
+      },
+      "total_score": 33,
+      "grade": "C"
+    },
+    {
+      "case_no": "2026타경101799",
+      "dong": "지산동",
+      "complex_name": "동서무학아파트",
+      "exclusive_area_m2": 84.92,
+      "floor": 0,
+      "appraisal_price": 194000000,
+      "min_bid_price": 194000000,
+      "min_bid_ratio_pct": 100,
+      "fail_count": 0,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "동서무학",
+      "matched_complex_name": "동서무학",
+      "alias_applied": true,
+      "match_similarity": 100.0,
+      "price_basis": "3m_median",
+      "matched_trade_count": 2,
+      "reference_price": 190000000,
+      "discount_rate": -2.11,
+      "recent_trades": [
+        {
+          "deal_date": "2026-10-17",
+          "floor": 4,
+          "deal_price": 180000000,
+          "exclusive_area_m2": 84.92
+        },
+        {
+          "deal_date": "2026-10-14",
+          "floor": 5,
+          "deal_price": 200000000,
+          "exclusive_area_m2": 84.92
+        }
+      ],
+      "status": "evaluated",
+      "exclude_reason": [],
+      "warnings": [],
+      "price_score_mode": "market_discount",
+      "complex_meta": {
+        "dong": "지산동",
+        "households": 281,
+        "built_year": 1994,
+        "is_station_area": true,
+        "subway_station": "지산역",
+        "is_chopooma": true,
+        "commute_score_override": null
+      },
+      "is_master_registered": true,
+      "score_breakdown": {
+        "price_attractiveness": 0,
+        "commute_convenience": 12,
+        "location_environment": 13,
+        "complex_quality": 5,
+        "complex_quality_detail": {
+          "households": 3,
+          "building_age": 2
+        }
+      },
+      "total_score": 30,
+      "grade": "C"
+    }
+  ],
+  "excluded_items": [
+    {
+      "case_no": "2024타경129115",
+      "dong": "지산동",
+      "complex_name": "지산타운",
+      "exclusive_area_m2": 53.78,
+      "floor": 0,
+      "appraisal_price": 180000000,
+      "min_bid_price": 2492000,
+      "min_bid_ratio_pct": 1,
+      "fail_count": 12,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [
+        "재매각",
+        "매수보증금 20%."
+      ],
+      "notes": "재매각, 매수보증금 20%.",
+      "property_type": "아파트",
+      "resolved_complex_name": "지산타운",
+      "matched_complex_name": "지산타운",
+      "alias_applied": false,
+      "match_similarity": 100.0,
+      "price_basis": "3m_median",
+      "matched_trade_count": 6,
+      "reference_price": 154000000,
+      "discount_rate": 98.38,
+      "recent_trades": [
+        {
+          "deal_date": "2026-12-21",
+          "floor": 8,
+          "deal_price": 159000000,
+          "exclusive_area_m2": 53.78
+        },
+        {
+          "deal_date": "2026-12-08",
+          "floor": 5,
+          "deal_price": 168000000,
+          "exclusive_area_m2": 53.78
+        },
+        {
+          "deal_date": "2026-11-05",
+          "floor": 10,
+          "deal_price": 150000000,
+          "exclusive_area_m2": 53.78
+        }
+      ],
+      "status": "excluded",
+      "exclude_reason": [
+        "전용면적 59.0㎡ 미만 (53.78㎡)"
+      ],
+      "warnings": [
+        "재매각"
+      ],
+      "total_score": null,
+      "grade": null,
+      "score_breakdown": null
+    },
+    {
+      "case_no": "2026타경101386",
+      "dong": "수성동4가",
+      "complex_name": "수성보성타운",
+      "exclusive_area_m2": 250.7,
+      "floor": 0,
+      "appraisal_price": 878000000,
+      "min_bid_price": 430220000,
+      "min_bid_ratio_pct": 49,
+      "fail_count": 2,
+      "sale_date": "2027-01-07",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "수성보성타운",
+      "matched_complex_name": "수성보성타운",
+      "alias_applied": false,
+      "match_similarity": 0.0,
+      "price_basis": "N/A",
+      "matched_trade_count": 0,
+      "reference_price": "N/A",
+      "discount_rate": "N/A",
+      "recent_trades": [],
+      "status": "excluded",
+      "exclude_reason": [
+        "전용면적 135.0㎡ 초과 (250.70㎡)"
+      ],
+      "warnings": [],
+      "total_score": null,
+      "grade": null,
+      "score_breakdown": null
+    },
+    {
+      "case_no": "2026타경101995",
+      "dong": "수성동4가",
+      "complex_name": "수성롯데캐슬",
+      "exclusive_area_m2": 140.79,
+      "floor": 0,
+      "appraisal_price": 802000000,
+      "min_bid_price": 802000000,
+      "min_bid_ratio_pct": 100,
+      "fail_count": 0,
+      "sale_date": "2027-01-06",
+      "sale_type": "일반매각",
+      "special_rights": [],
+      "notes": "",
+      "property_type": "아파트",
+      "resolved_complex_name": "수성롯데캐슬",
+      "matched_complex_name": "수성롯데캐슬",
+      "alias_applied": false,
+      "match_similarity": 0.0,
+      "price_basis": "N/A",
+      "matched_trade_count": 0,
+      "reference_price": "N/A",
+      "discount_rate": "N/A",
+      "recent_trades": [],
+      "status": "excluded",
+      "exclude_reason": [
+        "전용면적 135.0㎡ 초과 (140.79㎡)"
+      ],
+      "warnings": [],
+      "total_score": null,
+      "grade": null,
+      "score_breakdown": null
+    }
+  ]
+}

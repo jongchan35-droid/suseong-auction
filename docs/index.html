@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수성구 아파트 경매 주간 보고서</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --brand-navy: #1e293b;
+      --brand-accent: #2563eb;
+
+      --grade-s-bg: #ecfdf5;
+      --grade-s-text: #047857;
+      --grade-s-border: #a7f3d0;
+      --grade-s-solid: #10b981;
+
+      --grade-a-bg: #eff6ff;
+      --grade-a-text: #1d4ed8;
+      --grade-a-border: #bfdbfe;
+      --grade-a-solid: #3b82f6;
+
+      --grade-b-bg: #f1f5f9;
+      --grade-b-text: #334155;
+      --grade-b-border: #cbd5e1;
+      --grade-b-solid: #64748b;
+
+      --grade-c-bg: #f8fafc;
+      --grade-c-text: #64748b;
+      --grade-c-border: #e2e8f0;
+      --grade-c-solid: #94a3b8;
+
+      --warn-bg: #fffbeb;
+      --warn-text: #b45309;
+      --warn-border: #fde68a;
+
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+      --danger-border: #fecaca;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .report-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a5f 100%);
+      color: #ffffff;
+      padding: 28px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .report-title {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .report-subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 13px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+    }
+
+    .header-meta-label {
+      font-size: 11px;
+      color: #94a3b8;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .header-meta-value {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Loading & Error Banner */
+    .status-banner {
+      display: none;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    /* Section 1: KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--kpi-accent, var(--brand-navy));
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Section 2: Charts */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .chart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-card-title {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .chart-card-sub {
+      margin: 0 0 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+
+    /* Section 3: TOP 5 Cards */
+    .top5-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 18px;
+    }
+
+    .candidate-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .candidate-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-rank-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rank-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .grade-S {
+      background: var(--grade-s-bg);
+      color: var(--grade-s-text);
+      border-color: var(--grade-s-border);
+    }
+
+    .grade-A {
+      background: var(--grade-a-bg);
+      color: var(--grade-a-text);
+      border-color: var(--grade-a-border);
+    }
+
+    .grade-B {
+      background: var(--grade-b-bg);
+      color: var(--grade-b-text);
+      border-color: var(--grade-b-border);
+    }
+
+    .grade-C {
+      background: var(--grade-c-bg);
+      color: var(--grade-c-text);
+      border-color: var(--grade-c-border);
+    }
+
+    .grade-EXCLUDED {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .score-display {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .score-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .score-max {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .card-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-complex {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .warn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .info-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Price Comparison Box */
+    .price-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .price-cell-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .price-cell-value {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .margin-banner {
+      grid-column: 1 / -1;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .margin-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .margin-amount {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--grade-s-text);
+    }
+
+    .margin-amount.low {
+      color: var(--text-secondary);
+    }
+
+    .margin-amount.negative {
+      color: var(--danger-text);
+    }
+
+    /* 4-Factor Progress Bars */
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-row {
+      display: grid;
+      grid-template-columns: 62px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .progress-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .fill-price { background: #10b981; }
+    .fill-commute { background: #3b82f6; }
+    .fill-location { background: #8b5cf6; }
+    .fill-quality { background: #f59e0b; }
+
+    .progress-val {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Accordion */
+    .accordion-toggle {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .accordion-toggle:hover {
+      background: #eef2f7;
+      color: var(--text-primary);
+    }
+
+    .accordion-chevron {
+      transition: transform 0.2s ease;
+      font-size: 11px;
+    }
+
+    .accordion-toggle[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: none;
+      border-top: 1px solid var(--border-color);
+      padding-top: 12px;
+      font-size: 12.5px;
+    }
+
+    .accordion-panel.open {
+      display: block;
+    }
+
+    .trade-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .trade-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+    }
+
+    .trade-date {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .trade-price {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Section 4: Table Panel */
+    .table-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .controls-bar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 540px;
+    }
+
+    .control-input,
+    .control-select {
+      height: 36px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+
+    .control-input {
+      min-width: 210px;
+      flex: 1 1 210px;
+      max-width: 300px;
+    }
+
+    .control-input:focus,
+    .control-select:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Toggle Switch */
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .toggle-input {
+      appearance: none;
+      width: 34px;
+      height: 19px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      margin: 0;
+    }
+
+    .toggle-input::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .toggle-input:checked {
+      background: var(--danger-text);
+    }
+
+    .toggle-input:checked::after {
+      transform: translateX(15px);
+    }
+
+    .table-meta-bar {
+      padding: 10px 20px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+      font-size: 13px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    tbody tr.excluded-row {
+      background: #fff8f8;
+    }
+
+    tbody tr.excluded-row:hover {
+      background: #fef2f2;
+    }
+
+    .cell-main {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .cell-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .exclude-reason-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .exclude-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px 32px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .report-header {
+        padding: 22px 16px;
+      }
+      .header-meta {
+        width: 100%;
+        text-align: left;
+      }
+      .container {
+        padding: 18px 14px 40px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .top5-grid {
+        grid-template-columns: 1fr;
+      }
+      .controls-bar {
+        padding: 14px;
+      }
+      .control-input,
+      .control-select,
+      .toggle-wrap {
+        width: 100%;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="report-header">
+    <div class="header-inner">
+      <div>
+        <div class="header-eyebrow">대구광역시 수성구 · 주간 경매 분석 리포트</div>
+        <h1 class="report-title">수성구 아파트 경매 주간 보고서</h1>
+        <p class="report-subtitle">국토부 실거래가 매칭 기반 100점 정량 평가 및 안전마진 분석 대시보드</p>
+      </div>
+      <div class="header-meta">
+        <span class="header-meta-label">데이터 기준일시</span>
+        <span class="header-meta-value tabular-nums" id="generatedAt">로딩 중...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusBanner" class="status-banner" role="alert"></div>
+
+    <!-- 섹션 1: 주간 요약 KPI 카드 (4개) -->
+    <section aria-labelledby="sec-kpi">
+      <div class="section-header">
+        <h2 class="section-title" id="sec-kpi">주간 요약 지표</h2>
+        <p class="section-desc">수성구 아파트 경매 대상 물건 및 추천 등급 핵심 현황</p>
+      </div>
+      <div class="kpi-grid">
+        <article class="kpi-card" style="--kpi-accent: #1e293b;">
+          <span class="kpi-label">총 분석 물건 수</span>
+          <span class="kpi-value tabular-nums" id="kpiTotal">-</span>
+          <span class="kpi-sub" id="kpiTotalSub">평가 통과 / 제외 현황</span>
+        </article>
+        <article class="kpi-card" style="--kpi-accent: #10b981;">
+          <span class="kpi-label">S·A등급 추천 수</span>
+          <span class="kpi-value tabular-nums" id="kpiSA">-</span>
+          <span class="kpi-sub" id="kpiSASub">S등급 / A등급 분포</span>
+        </article>
+        <article class="kpi-card" style="--kpi-accent: #3b82f6;">
+          <span class="kpi-label">평균 시세 대비 할인율</span>
+          <span class="kpi-value tabular-nums" id="kpiAvgDiscount">-</span>
+          <span class="kpi-sub" id="kpiAvgDiscountSub">실거래 중위값 매칭 물건 기준</span>
+        </article>
+        <article class="kpi-card" style="--kpi-accent: #059669;">
+          <span class="kpi-label">안전마진 1억 이상 물건</span>
+          <span class="kpi-value tabular-nums" id="kpiMargin100M">-</span>
+          <span class="kpi-sub" id="kpiMarginSub">최대 안전마진 계산 중</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 섹션 2: 동별 분포 & 등급 현황 차트 -->
+    <section aria-labelledby="sec-charts">
+      <div class="section-header">
+        <h2 class="section-title" id="sec-charts">동별 분포 &amp; 등급 현황</h2>
+        <p class="section-desc">법정동별 분석 물건 분포와 평가 통과 물건의 S/A/B/C 등급 비중</p>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3 class="chart-card-title">법정동별 물건 수</h3>
+          <p class="chart-card-sub">수성구 법정동 기준 전체 분석 물건 분포 (건)</p>
+          <div class="chart-wrap">
+            <canvas id="dongBarChart" aria-label="법정동별 물건 수 막대 차트"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3 class="chart-card-title">등급별 현황 (S / A / B / C)</h3>
+          <p class="chart-card-sub">Hard Filter 통과 물건의 종합 등급 구성</p>
+          <div class="chart-wrap">
+            <canvas id="gradeDoughnutChart" aria-label="등급별 현황 도넛 차트"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 3: 종합 점수 TOP 5 추천 물건 카드 -->
+    <section aria-labelledby="sec-top5">
+      <div class="section-header">
+        <h2 class="section-title" id="sec-top5">종합 점수 TOP 5 추천 물건</h2>
+        <p class="section-desc">가격(35) · 통근(25) · 입지(15) · 상품성(25) 100점 평가 상위 추천 목록</p>
+      </div>
+      <div class="top5-grid" id="top5Container"></div>
+    </section>
+
+    <!-- 섹션 4: 전체 물건 상세 테이블 -->
+    <section aria-labelledby="sec-table">
+      <div class="section-header">
+        <h2 class="section-title" id="sec-table">전체 물건 상세 목록</h2>
+        <p class="section-desc">검색, 등급·법정동 필터, 정렬 및 Hard Filter 제외 물건 확인</p>
+      </div>
+      <div class="table-panel">
+        <div class="controls-bar">
+          <div class="controls-left">
+            <input
+              type="search"
+              id="searchInput"
+              class="control-input"
+              placeholder="단지명, 법정동, 사건번호 검색..."
+              aria-label="단지명 또는 법정동 검색"
+            />
+            <select id="gradeFilter" class="control-select" aria-label="등급 필터">
+              <option value="ALL">등급: 전체</option>
+              <option value="S">S등급</option>
+              <option value="A">A등급</option>
+              <option value="B">B등급</option>
+              <option value="C">C등급</option>
+            </select>
+            <select id="dongFilter" class="control-select" aria-label="법정동 필터">
+              <option value="ALL">법정동: 전체</option>
+            </select>
+            <select id="sortSelect" class="control-select" aria-label="정렬 기준">
+              <option value="score_desc">정렬: 총점 높은순</option>
+              <option value="discount_desc">정렬: 할인율 높은순</option>
+              <option value="sale_date_asc">정렬: 매각기일 빠른순</option>
+            </select>
+          </div>
+          <label class="toggle-wrap" for="showExcludedToggle">
+            <input type="checkbox" id="showExcludedToggle" class="toggle-input" />
+            <span>제외 물건 보기 (<span id="excludedCountBadge" class="tabular-nums">0</span>건)</span>
+          </label>
+        </div>
+
+        <div class="table-meta-bar">
+          <span id="tableCountInfo">표시 중: 0건</span>
+          <span id="unregisteredNotice"></span>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>등급</th>
+                <th class="num">총점</th>
+                <th>사건번호 / 매각기일</th>
+                <th>법정동 / 단지명</th>
+                <th class="num">전용면적 / 층</th>
+                <th class="num">최저매각가</th>
+                <th class="num">기준시세</th>
+                <th class="num">할인율</th>
+                <th class="num">안전마진</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>데이터 출처: 국토교통부 아파트 매매 실거래가 상세 자료 + 경매 분석 파이프라인</span>
+    <span>* 본 리포트는 정량 필터링 참고 자료이며 최종 입찰 전 권리분석·임장이 필수입니다.</span>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const state = {
+        report: null,
+        search: "",
+        grade: "ALL",
+        dong: "ALL",
+        sort: "score_desc",
+        showExcluded: false,
+        charts: {
+          dong: null,
+          grade: null
+        }
+      };
+
+      const el = {
+        statusBanner: document.getElementById("statusBanner"),
+        generatedAt: document.getElementById("generatedAt"),
+        kpiTotal: document.getElementById("kpiTotal"),
+        kpiTotalSub: document.getElementById("kpiTotalSub"),
+        kpiSA: document.getElementById("kpiSA"),
+        kpiSASub: document.getElementById("kpiSASub"),
+        kpiAvgDiscount: document.getElementById("kpiAvgDiscount"),
+        kpiAvgDiscountSub: document.getElementById("kpiAvgDiscountSub"),
+        kpiMargin100M: document.getElementById("kpiMargin100M"),
+        kpiMarginSub: document.getElementById("kpiMarginSub"),
+        top5Container: document.getElementById("top5Container"),
+        searchInput: document.getElementById("searchInput"),
+        gradeFilter: document.getElementById("gradeFilter"),
+        dongFilter: document.getElementById("dongFilter"),
+        sortSelect: document.getElementById("sortSelect"),
+        showExcludedToggle: document.getElementById("showExcludedToggle"),
+        excludedCountBadge: document.getElementById("excludedCountBadge"),
+        tableCountInfo: document.getElementById("tableCountInfo"),
+        unregisteredNotice: document.getElementById("unregisteredNotice"),
+        itemsTableBody: document.getElementById("itemsTableBody")
+      };
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatKrw(amount) {
+        if (typeof amount !== "number" || !Number.isFinite(amount)) {
+          return "N/A";
+        }
+        const sign = amount < 0 ? "-" : "";
+        const abs = Math.abs(Math.round(amount));
+        const eok = Math.floor(abs / 100000000);
+        const man = Math.round((abs % 100000000) / 10000);
+        if (eok > 0 && man > 0) {
+          return `${sign}${eok}억 ${man.toLocaleString("ko-KR")}만원`;
+        }
+        if (eok > 0) {
+          return `${sign}${eok}억원`;
+        }
+        return `${sign}${man.toLocaleString("ko-KR")}만원`;
+      }
+
+      function formatDateTime(isoString) {
+        if (!isoString) return "-";
+        const m = String(isoString).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+        if (m) {
+          return `${m[1]} ${m[2]} KST`;
+        }
+        return String(isoString);
+      }
+
+      function formatPriceBasis(basis) {
+        if (basis === "3m_median") return "최근 3개월 중위값";
+        if (basis === "6m_median") return "최근 6개월 중위값";
+        return "실거래 없음";
+      }
+
+      function getSafetyMargin(item) {
+        if (typeof item.reference_price === "number" && typeof item.min_bid_price === "number") {
+          return item.reference_price - item.min_bid_price;
+        }
+        return null;
+      }
+
+      function getBreakdownScores(item) {
+        const b = item.score_breakdown || {};
+        return {
+          price: Number(b.price_attractiveness != null ? b.price_attractiveness : (b.discount_rate || 0)),
+          commute: Number(b.commute_convenience != null ? b.commute_convenience : (b.commute_and_station || 0)),
+          location: Number(b.location_environment != null ? b.location_environment : (b.chopooma || 0)),
+          quality: Number(b.complex_quality != null ? b.complex_quality : (b.households || 0)),
+          qualityDetail: b.complex_quality_detail || null
+        };
+      }
+
+      function renderGradeBadge(item) {
+        if (item.status === "excluded") {
+          return `<span class="grade-badge grade-EXCLUDED">제외</span>`;
+        }
+        const g = item.grade || "C";
+        return `<span class="grade-badge grade-${escapeHtml(g)}">${escapeHtml(g)}등급</span>`;
+      }
+
+      function renderKpis(report) {
+        const summary = report.summary || {};
+        const evaluated = report.all_items || [];
+        const grades = summary.grade_distribution || {};
+
+        el.generatedAt.textContent = formatDateTime(report.generated_at);
+
+        el.kpiTotal.textContent = `${summary.total_count ?? 0}건`;
+        el.kpiTotalSub.textContent = `평가 통과 ${summary.evaluated_count ?? evaluated.length}건 · 제외 ${summary.excluded_count ?? 0}건`;
+
+        el.kpiSA.textContent = `${summary.sa_grade_count ?? 0}건`;
+        el.kpiSASub.textContent = `S등급 ${grades.S ?? 0}건 · A등급 ${grades.A ?? 0}건`;
+
+        const avgRate = summary.avg_discount_rate;
+        el.kpiAvgDiscount.textContent = typeof avgRate === "number" ? `${avgRate.toFixed(1)}%` : "N/A";
+        const matchedCount = evaluated.filter((x) => typeof x.discount_rate === "number").length;
+        el.kpiAvgDiscountSub.textContent = `실거래 매칭 ${matchedCount}/${evaluated.length}건 평균`;
+
+        const margins = evaluated
+          .map(getSafetyMargin)
+          .filter((v) => typeof v === "number");
+        const over100M = margins.filter((v) => v >= 100000000);
+        const maxMargin = margins.length > 0 ? Math.max(...margins) : null;
+
+        el.kpiMargin100M.textContent = `${over100M.length}건`;
+        el.kpiMarginSub.textContent = maxMargin != null
+          ? `최대 안전마진 ${formatKrw(maxMargin)}`
+          : "안전마진 산출 가능 물건 없음";
+      }
+
+      function renderCharts(report) {
+        if (typeof Chart === "undefined") {
+          return;
+        }
+        const summary = report.summary || {};
+        const dongDist = summary.dong_distribution || {};
+        const gradeDist = summary.grade_distribution || {};
+
+        const dongEntries = Object.entries(dongDist).sort((a, b) => b[1] - a[1]);
+        const dongLabels = dongEntries.map(([dong]) => dong);
+        const dongCounts = dongEntries.map(([, count]) => count);
+
+        const dongCtx = document.getElementById("dongBarChart");
+        if (state.charts.dong) state.charts.dong.destroy();
+        state.charts.dong = new Chart(dongCtx, {
+          type: "bar",
+          data: {
+            labels: dongLabels,
+            datasets: [
+              {
+                label: "물건 수",
+                data: dongCounts,
+                backgroundColor: "#2563eb",
+                hoverBackgroundColor: "#1d4ed8",
+                borderRadius: 6,
+                maxBarThickness: 38
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ` ${ctx.parsed.y}건`
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: "#334155", font: { size: 12, weight: "600" } }
+              },
+              y: {
+                beginAtZero: true,
+                ticks: { stepSize: 1, precision: 0, color: "#64748b" },
+                grid: { color: "#e2e8f0" }
+              }
+            }
+          }
+        });
+
+        const gradeOrder = ["S", "A", "B", "C"];
+        const gradeValues = gradeOrder.map((g) => Number(gradeDist[g] || 0));
+        const gradeCtx = document.getElementById("gradeDoughnutChart");
+        if (state.charts.grade) state.charts.grade.destroy();
+        state.charts.grade = new Chart(gradeCtx, {
+          type: "doughnut",
+          data: {
+            labels: ["S등급 (80+)", "A등급 (70+)", "B등급 (55+)", "C등급 (55 미만)"],
+            datasets: [
+              {
+                data: gradeValues,
+                backgroundColor: ["#10b981", "#3b82f6", "#64748b", "#cbd5e1"],
+                borderColor: "#ffffff",
+                borderWidth: 2,
+                hoverOffset: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "62%",
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: {
+                  boxWidth: 12,
+                  padding: 14,
+                  color: "#334155",
+                  font: { size: 12, weight: "600" }
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ` ${ctx.label}: ${ctx.parsed}건`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderTop5(report) {
+        const top5 = report.top5_candidates || [];
+        if (top5.length === 0) {
+          el.top5Container.innerHTML = `<div class="empty-state">추천 가능한 평가 통과 물건이 없습니다.</div>`;
+          return;
+        }
+
+        el.top5Container.innerHTML = top5.map((item, idx) => {
+          const margin = getSafetyMargin(item);
+          const marginClass = margin == null
+            ? "low"
+            : margin < 0
+              ? "negative"
+              : margin < 100000000
+                ? "low"
+                : "";
+          const scores = getBreakdownScores(item);
+          const warnings = item.warnings || [];
+          const trades = item.recent_trades || [];
+          const panelId = `accordion-panel-${idx}`;
+
+          const warningBadges = warnings.map((w) =>
+            `<span class="warn-badge">⚠ ${escapeHtml(w)}</span>`
+          ).join("");
+
+          const unregisteredBadge = item.is_master_registered === false
+            ? `<span class="info-badge">미등록 단지(기본값)</span>`
+            : "";
+
+          const discountText = typeof item.discount_rate === "number"
+            ? `할인율 ${item.discount_rate.toFixed(1)}%`
+            : "시세 미매칭";
+
+          const tradeRows = trades.length > 0
+            ? `<ul class="trade-list">${trades.map((t) => `
+                <li class="trade-item">
+                  <span class="trade-date tabular-nums">${escapeHtml(t.deal_date)} · ${escapeHtml(t.floor)}층 · ${Number(t.exclusive_area_m2).toFixed(1)}㎡</span>
+                  <span class="trade-price tabular-nums">${formatKrw(t.deal_price)}</span>
+                </li>
+              `).join("")}</ul>`
+            : `<p style="margin:0;color:var(--text-muted);">최근 6개월 이내 유사 면적 실거래 사례가 없습니다.</p>`;
+
+          const qualityMemo = scores.qualityDetail
+            ? `<div style="margin-top:8px;font-size:11.5px;color:var(--text-muted);">상품성 세부: 세대수 ${scores.qualityDetail.households}/15점 · 연식 ${scores.qualityDetail.building_age}/10점</div>`
+            : "";
+
+          const panelWarnings = warnings.length > 0
+            ? `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                 <span style="font-size:11.5px;font-weight:700;color:var(--warn-text);">특이사항 경고:</span>
+                 ${warningBadges}
+               </div>`
+            : "";
+
+          const bars = [
+            { label: "가격", val: scores.price, max: 35, cls: "fill-price" },
+            { label: "통근", val: scores.commute, max: 25, cls: "fill-commute" },
+            { label: "입지", val: scores.location, max: 15, cls: "fill-location" },
+            { label: "상품성", val: scores.quality, max: 25, cls: "fill-quality" }
+          ];
+
+          return `
+            <article class="candidate-card" data-case-no="${escapeHtml(item.case_no)}">
+              <div class="card-top">
+                <div class="card-rank-wrap">
+                  <span class="rank-pill">TOP ${idx + 1}</span>
+                  ${renderGradeBadge(item)}
+                  <span class="info-badge">${escapeHtml(item.dong)}</span>
+                </div>
+                <div class="score-display tabular-nums">
+                  <span class="score-num">${escapeHtml(item.total_score)}</span>
+                  <span class="score-max">/ 100점</span>
+                </div>
+              </div>
+
+              <div class="card-heading">
+                <h3 class="card-complex">${escapeHtml(item.complex_name)}</h3>
+                <div class="card-meta-row tabular-nums">
+                  <span>사건 ${escapeHtml(item.case_no)}</span>
+                  <span>전용 ${Number(item.exclusive_area_m2).toFixed(2)}㎡ · ${escapeHtml(item.floor)}층</span>
+                  <span>매각기일 ${escapeHtml(item.sale_date || "-")}</span>
+                </div>
+                ${(warningBadges || unregisteredBadge) ? `<div class="badge-row" style="margin-top:4px;">${warningBadges}${unregisteredBadge}</div>` : ""}
+              </div>
+
+              <div class="price-box">
+                <div>
+                  <div class="price-cell-label">최저매각가 (유찰 ${escapeHtml(item.fail_count ?? 0)}회)</div>
+                  <div class="price-cell-value tabular-nums">${formatKrw(item.min_bid_price)}</div>
+                </div>
+                <div>
+                  <div class="price-cell-label">${formatPriceBasis(item.price_basis)} (${escapeHtml(item.matched_trade_count ?? 0)}건)</div>
+                  <div class="price-cell-value tabular-nums">${formatKrw(item.reference_price)}</div>
+                </div>
+                <div class="margin-banner">
+                  <span class="margin-label">안전마진 (${discountText})</span>
+                  <span class="margin-amount tabular-nums ${marginClass}">
+                    ${margin != null ? (margin >= 0 ? "+" : "") + formatKrw(margin) : "N/A"}
+                  </span>
+                </div>
+              </div>
+
+              <div class="progress-list" aria-label="4대 항목 점수">
+                ${bars.map((b) => {
+                  const pct = Math.max(0, Math.min(100, (b.val / b.max) * 100));
+                  return `
+                    <div class="progress-row">
+                      <span class="progress-label">${b.label} (${b.max})</span>
+                      <div class="progress-track">
+                        <div class="progress-fill ${b.cls}" style="width: ${pct.toFixed(1)}%;"></div>
+                      </div>
+                      <span class="progress-val tabular-nums">${b.val}/${b.max}</span>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  class="accordion-toggle"
+                  aria-expanded="false"
+                  aria-controls="${panelId}"
+                  data-target="${panelId}"
+                >
+                  <span>최근 실거래 사례 (${trades.length}건) 및 상세 보기</span>
+                  <span class="accordion-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div id="${panelId}" class="accordion-panel">
+                  ${tradeRows}
+                  ${panelWarnings}
+                  ${qualityMemo}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        el.top5Container.querySelectorAll(".accordion-toggle").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-target");
+            const panel = document.getElementById(targetId);
+            const isOpen = btn.getAttribute("aria-expanded") === "true";
+            btn.setAttribute("aria-expanded", String(!isOpen));
+            panel.classList.toggle("open", !isOpen);
+          });
+        });
+      }
+
+      function populateDongFilter(report) {
+        const all = [...(report.all_items || []), ...(report.excluded_items || [])];
+        const dongs = Array.from(new Set(all.map((x) => x.dong).filter(Boolean))).sort((a, b) =>
+          a.localeCompare(b, "ko")
+        );
+        const options = ['<option value="ALL">법정동: 전체</option>'].concat(
+          dongs.map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`)
+        );
+        el.dongFilter.innerHTML = options.join("");
+      }
+
+      function renderTable() {
+        const report = state.report;
+        if (!report) return;
+
+        const evaluated = report.all_items || [];
+        const excluded = report.excluded_items || [];
+        const sourceList = state.showExcluded ? [...evaluated, ...excluded] : [...evaluated];
+
+        const query = state.search.trim().toLowerCase();
+        const filtered = sourceList.filter((item) => {
+          if (state.dong !== "ALL" && item.dong !== state.dong) {
+            return false;
+          }
+          if (state.grade !== "ALL") {
+            if (item.status === "excluded") return false;
+            if (item.grade !== state.grade) return false;
+          }
+          if (query) {
+            const haystack = [
+              item.complex_name,
+              item.matched_complex_name,
+              item.dong,
+              item.case_no
+            ].join(" ").toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          const aExcluded = a.status === "excluded" ? 1 : 0;
+          const bExcluded = b.status === "excluded" ? 1 : 0;
+          if (aExcluded !== bExcluded) return aExcluded - bExcluded;
+
+          if (state.sort === "score_desc") {
+            const diff = (b.total_score ?? -1) - (a.total_score ?? -1);
+            if (diff !== 0) return diff;
+            return (typeof b.discount_rate === "number" ? b.discount_rate : -999) -
+                   (typeof a.discount_rate === "number" ? a.discount_rate : -999);
+          }
+          if (state.sort === "discount_desc") {
+            const aDr = typeof a.discount_rate === "number" ? a.discount_rate : -999;
+            const bDr = typeof b.discount_rate === "number" ? b.discount_rate : -999;
+            return bDr - aDr;
+          }
+          if (state.sort === "sale_date_asc") {
+            return String(a.sale_date || "9999-99-99").localeCompare(String(b.sale_date || "9999-99-99"));
+          }
+          return 0;
+        });
+
+        const shownExcludedCount = filtered.filter((x) => x.status === "excluded").length;
+        el.tableCountInfo.textContent = state.showExcluded
+          ? `표시 중: 총 ${filtered.length}건 (평가 ${filtered.length - shownExcludedCount}건 · 제외 ${shownExcludedCount}건)`
+          : `표시 중: ${filtered.length}건 (평가 통과 기준)`;
+
+        if (filtered.length === 0) {
+          el.itemsTableBody.innerHTML = `
+            <tr>
+              <td colspan="9" class="empty-state">선택한 검색어/필터 조건에 해당하는 물건이 없습니다.</td>
+            </tr>
+          `;
+          return;
+        }
+
+        el.itemsTableBody.innerHTML = filtered.map((item) => {
+          const isExcluded = item.status === "excluded";
+          const margin = getSafetyMargin(item);
+          const warnings = item.warnings || [];
+          const excludeReasons = item.exclude_reason || [];
+
+          const warningHtml = warnings.length > 0
+            ? `<div class="badge-row" style="margin-top:4px;">${warnings.map((w) => `<span class="warn-badge">⚠ ${escapeHtml(w)}</span>`).join("")}</div>`
+            : "";
+
+          const excludeHtml = isExcluded && excludeReasons.length > 0
+            ? `<div class="exclude-reason-list">${excludeReasons.map((r) => `<span class="exclude-pill">${escapeHtml(r)}</span>`).join("")}</div>`
+            : "";
+
+          const discountDisplay = typeof item.discount_rate === "number"
+            ? `${item.discount_rate.toFixed(1)}%`
+            : "N/A";
+
+          const marginDisplay = margin != null
+            ? `${margin >= 0 ? "+" : ""}${formatKrw(margin)}`
+            : "N/A";
+
+          const marginStyle = margin != null && margin >= 100000000
+            ? "color:var(--grade-s-text);font-weight:800;"
+            : margin != null && margin < 0
+              ? "color:var(--danger-text);font-weight:700;"
+              : "font-weight:600;";
+
+          return `
+            <tr class="${isExcluded ? "excluded-row" : ""}">
+              <td>${renderGradeBadge(item)}</td>
+              <td class="num tabular-nums">
+                <strong>${isExcluded ? "-" : `${escapeHtml(item.total_score)}점`}</strong>
+              </td>
+              <td class="tabular-nums">
+                <div class="cell-main">${escapeHtml(item.case_no)}</div>
+                <div class="cell-sub">${escapeHtml(item.sale_date || "-")} · 유찰 ${escapeHtml(item.fail_count ?? 0)}회</div>
+              </td>
+              <td>
+                <div class="cell-main">${escapeHtml(item.complex_name)}</div>
+                <div class="cell-sub">${escapeHtml(item.dong)}${item.matched_complex_name && item.matched_complex_name !== item.complex_name ? ` (매칭: ${escapeHtml(item.matched_complex_name)})` : ""}</div>
+                ${warningHtml}
+                ${excludeHtml}
+              </td>
+              <td class="num tabular-nums">
+                <div>${Number(item.exclusive_area_m2).toFixed(2)}㎡</div>
+                <div class="cell-sub">${escapeHtml(item.floor)}층</div>
+              </td>
+              <td class="num tabular-nums"><strong>${formatKrw(item.min_bid_price)}</strong></td>
+              <td class="num tabular-nums">
+                <div>${formatKrw(item.reference_price)}</div>
+                <div class="cell-sub">${formatPriceBasis(item.price_basis)}</div>
+              </td>
+              <td class="num tabular-nums"><strong>${discountDisplay}</strong></td>
+              <td class="num tabular-nums" style="${marginStyle}">${marginDisplay}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function bindEvents() {
+        el.searchInput.addEventListener("input", (e) => {
+          state.search = e.target.value;
+          renderTable();
+        });
+        el.gradeFilter.addEventListener("change", (e) => {
+          state.grade = e.target.value;
+          renderTable();
+        });
+        el.dongFilter.addEventListener("change", (e) => {
+          state.dong = e.target.value;
+          renderTable();
+        });
+        el.sortSelect.addEventListener("change", (e) => {
+          state.sort = e.target.value;
+          renderTable();
+        });
+        el.showExcludedToggle.addEventListener("change", (e) => {
+          state.showExcluded = e.target.checked;
+          renderTable();
+        });
+      }
+
+      function showError(message) {
+        el.statusBanner.textContent = message;
+        el.statusBanner.classList.add("error");
+      }
+
+      async function loadReportJson() {
+        const candidates = ["./data/weekly_report.json", "../data/weekly_report.json"];
+        let lastStatus = null;
+        for (const url of candidates) {
+          const response = await fetch(url, { cache: "no-store" });
+          if (response.ok) {
+            return await response.json();
+          }
+          lastStatus = response.status;
+        }
+        throw new Error(`데이터를 불러오지 못했습니다 (HTTP ${lastStatus || "ERR"})`);
+      }
+
+      async function init() {
+        bindEvents();
+        try {
+          const report = await loadReportJson();
+          state.report = report;
+
+          el.excludedCountBadge.textContent = String((report.excluded_items || []).length);
+          const unregistered = (report.summary && report.summary.unregistered_complexes) || [];
+          el.unregisteredNotice.textContent = unregistered.length > 0
+            ? `마스터 미등록 단지(기본값 적용): ${unregistered.join(", ")}`
+            : "";
+
+          renderKpis(report);
+          renderCharts(report);
+          renderTop5(report);
+          populateDongFilter(report);
+          renderTable();
+        } catch (err) {
+          console.error(err);
+          showError(
+            "주간 보고서 데이터(../data/weekly_report.json)를 불러오는 중 오류가 발생했습니다. 로컬 HTTP 서버 또는 GitHub Pages 환경에서 열어주세요."
+          );
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

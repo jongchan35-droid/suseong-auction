@@ -1,0 +1,200 @@
+{
+  "시지효성백년가약1단지": {
+    "dong": "신매동",
+    "households": 1004,
+    "built_year": 2005,
+    "is_station_area": true,
+    "subway_station": "사월역",
+    "is_chopooma": true,
+    "commute_score_override": 25
+  },
+  "유림노르웨이숲": {
+    "dong": "범어동",
+    "households": 632,
+    "built_year": 2008,
+    "is_station_area": true,
+    "subway_station": "범어역",
+    "is_chopooma": false,
+    "commute_score_override": null
+  },
+  "수성에스케이리더스뷰": {
+    "dong": "두산동",
+    "households": 788,
+    "built_year": 2010,
+    "is_station_area": true,
+    "subway_station": "황금역",
+    "is_chopooma": true,
+    "commute_score_override": 15
+  },
+  "수성SK리더스뷰": {
+    "dong": "두산동",
+    "households": 788,
+    "built_year": 2010,
+    "is_station_area": true,
+    "subway_station": "황금역",
+    "is_chopooma": true,
+    "commute_score_override": 15
+  },
+  "범어센트럴푸르지오": {
+    "dong": "범어동",
+    "households": 705,
+    "built_year": 2019,
+    "is_station_area": true,
+    "subway_station": "범어역",
+    "is_chopooma": true,
+    "commute_score_override": null
+  },
+  "수성롯데캐슬더퍼스트": {
+    "dong": "수성동1가",
+    "households": 979,
+    "built_year": 2015,
+    "is_station_area": true,
+    "subway_station": "수성시장역",
+    "is_chopooma": false,
+    "commute_score_override": null
+  },
+  "수성롯데캐슬THEFIRST": {
+    "dong": "수성동1가",
+    "households": 979,
+    "built_year": 2015,
+    "is_station_area": true,
+    "subway_station": "수성시장역",
+    "is_chopooma": false,
+    "commute_score_override": null
+  },
+  "만촌삼정그린코아에듀파크": {
+    "dong": "만촌동",
+    "households": 770,
+    "built_year": 2019,
+    "is_station_area": false,
+    "subway_station": "담티역",
+    "is_chopooma": true,
+    "commute_score_override": 20
+  },
+  "힐스테이트범어": {
+    "dong": "범어동",
+    "households": 414,
+    "built_year": 2020,
+    "is_station_area": true,
+    "subway_station": "수성구청역",
+    "is_chopooma": true,
+    "commute_score_override": null
+  },
+  "지산화성파크드림": {
+    "dong": "지산동",
+    "households": 442,
+    "built_year": 2007,
+    "is_station_area": true,
+    "subway_station": "지산역",
+    "is_chopooma": false,
+    "commute_score_override": null
+  },
+  "캐슬골드파크1단지": {
+    "dong": "황금동",
+    "households": 1059,
+    "built_year": 2006,
+    "is_station_area": true,
+    "subway_station": "황금역",
+    "is_chopooma": true,
+    "commute_score_override": null
+  },
+  "지산보성맨션": {
+    "dong": "지산동",
+    "households": 526,
+    "built_year": 1991,
+    "is_station_area": true,
+    "subway_station": "지산역",
+    "is_chopooma": false,
+    "commute_score_override": null
+  },
+  "범물서한화성아파트": {
+    "dong": "범물동",
+    "households": 612,
+    "built_year": 1992,
+    "is_station_area": true,
+    "subway_station": "범물역",
+    "is_chopooma": true,
+    "commute_score_override": null
+  },
+  "만촌보성타운": {
+    "dong": "만촌동",
+    "households": 661,
+    "built_year": 2002,
+    "is_station_area": false,
+    "subway_station": "만촌역",
+    "is_chopooma": false,
+    "commute_score_override": null
+  },
+  "수성못코오롱하늘채": {
+    "dong": "파동",
+    "households": 832,
+    "built_year": 2013,
+    "is_station_area": false,
+    "subway_station": "수성못역",
+    "is_chopooma": true,
+    "commute_score_override": null
+  },
+  "드림팰리스아파트": {
+    "dong": "파동",
+    "households": 36,
+    "built_year": 2015,
+    "is_station_area": false,
+    "subway_station": null,
+    "is_chopooma": false,
+    "commute_score_override": null
+  },
+  "노변대백": {
+    "dong": "노변동",
+    "households": 432,
+    "built_year": 1999,
+    "is_station_area": false,
+    "subway_station": "고산역",
+    "is_chopooma": true,
+    "commute_score_override": null
+  },
+  "시지대백아파트": {
+    "dong": "시지동",
+    "households": 265,
+    "built_year": 1992,
+    "is_station_area": true,
+    "subway_station": "고산역",
+    "is_chopooma": true,
+    "commute_score_override": null
+  },
+  "동서무학": {
+    "dong": "지산동",
+    "households": 281,
+    "built_year": 1994,
+    "is_station_area": true,
+    "subway_station": "지산역",
+    "is_chopooma": true,
+    "commute_score_override": null
+  },
+  "대우트럼프월드수성": {
+    "dong": "두산동",
+    "households": 967,
+    "built_year": 2007,
+    "is_station_area": true,
+    "subway_station": "황금역",
+    "is_chopooma": true,
+    "commute_score_override": null
+  },
+  "정화우방팔레스": {
+    "dong": "상동",
+    "households": 488,
+    "built_year": 2003,
+    "is_station_area": false,
+    "subway_station": "황금역",
+    "is_chopooma": true,
+    "commute_score_override": null
+  },
+  "범물보성타운": {
+    "dong": "범물동",
+    "households": 285,
+    "built_year": 1992,
+    "is_station_area": true,
+    "subway_station": "범물역",
+    "is_chopooma": true,
+    "commute_score_override": null
+  }
+}
